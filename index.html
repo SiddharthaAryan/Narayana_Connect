@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Narayana Connect — Clinical Intelligence Network</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1B4FA8;
+    --blue-dark: #0F3580;
+    --blue-light: #2E6FD8;
+    --blue-soft: #EBF1FB;
+    --red: #E63027;
+    --red-light: #FF4D45;
+    --teal: #00A99D;
+    --teal-light: #00C4B6;
+    --white: #FFFFFF;
+    --grey-bg: #F5F6FA;
+    --grey-border: #E2E6F0;
+    --text-dark: #1A1D2E;
+    --text-mid: #4A5578;
+    --text-light: #8892A4;
+    --purple: #7B2D8B;
+    --purple-light: #9C4BAD;
+    --gradient-hero: linear-gradient(135deg, #0F3580 0%, #1B4FA8 40%, #2E6FD8 70%, #00A99D 100%);
+    --gradient-card: linear-gradient(135deg, #1B4FA8 0%, #2E6FD8 100%);
+    --gradient-accent: linear-gradient(135deg, #E63027 0%, #FF6B35 100%);
+    --gradient-teal: linear-gradient(135deg, #00A99D 0%, #00C4B6 100%);
+    --shadow-sm: 0 2px 8px rgba(27,79,168,0.08);
+    --shadow-md: 0 8px 24px rgba(27,79,168,0.12);
+    --shadow-lg: 0 16px 48px rgba(27,79,168,0.16);
+    --shadow-xl: 0 24px 64px rgba(27,79,168,0.20);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--grey-border);
+    padding: 0 5%;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: box-shadow 0.3s;
+  }
+  .navbar.scrolled { box-shadow: var(--shadow-md); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: var(--gradient-card);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .nav-logo-mark svg { width: 22px; height: 22px; fill: white; }
+  .nav-logo-text { line-height: 1.1; }
+  .nav-logo-text .brand { font-size: 18px; font-weight: 800; color: var(--blue); letter-spacing: -0.5px; }
+  .nav-logo-text .sub { font-size: 10px; font-weight: 500; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-mid); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .btn-outline-nav {
+    padding: 9px 20px; border: 1.5px solid var(--blue); border-radius: 50px;
+    font-size: 14px; font-weight: 600; color: var(--blue);
+    background: transparent; cursor: pointer; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline-nav:hover { background: var(--blue); color: white; }
+  .btn-red-nav {
+    padding: 9px 20px; border: none; border-radius: 50px;
+    font-size: 14px; font-weight: 600; color: white;
+    background: var(--gradient-accent); cursor: pointer; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 4px 16px rgba(230,48,39,0.35);
+  }
+  .btn-red-nav:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(230,48,39,0.45); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--gradient-hero);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(255,255,255,0.06)'/%3E%3C/g%3E%3C/svg%3E") repeat;
+    opacity: 0.5;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.25; pointer-events: none;
+  }
+  .hero-orb-1 { width: 500px; height: 500px; background: #00C4B6; top: -100px; right: -100px; }
+  .hero-orb-2 { width: 400px; height: 400px; background: #E63027; bottom: -80px; left: 20%; opacity: 0.15; }
+  .hero-orb-3 { width: 300px; height: 300px; background: #7B2D8B; top: 30%; right: 20%; opacity: 0.2; }
+
+  .hero-content { max-width: 620px; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 8px 18px; border-radius: 50px; margin-bottom: 28px;
+    animation: fadeSlideUp 0.6s ease forwards;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: var(--teal-light); border-radius: 50%; animation: pulse 2s infinite; }
+  .hero-badge span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: 0.5px; }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 5.5vw, 62px); font-weight: 400;
+    color: white; line-height: 1.1; margin-bottom: 22px;
+    animation: fadeSlideUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal-light); }
+  .hero h1 .accent-red { color: #FF8A85; }
+
+  .hero-sub {
+    font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.8);
+    margin-bottom: 36px; max-width: 520px;
+    animation: fadeSlideUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeSlideUp 0.6s 0.3s ease both; }
+  .btn-white {
+    padding: 14px 28px; background: white; color: var(--blue);
+    border: none; border-radius: 50px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+  .btn-ghost {
+    padding: 14px 28px; background: rgba(255,255,255,0.12); color: white;
+    border: 1.5px solid rgba(255,255,255,0.4); border-radius: 50px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.6); }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 52px; flex-wrap: wrap;
+    animation: fadeSlideUp 0.6s 0.4s ease both;
+  }
+  .hero-stat {}
+  .hero-stat-num { font-size: 30px; font-weight: 800; color: white; line-height: 1; }
+  .hero-stat-num span { font-size: 18px; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 4px; font-weight: 500; letter-spacing: 0.3px; }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: 420px; z-index: 2;
+    animation: fadeSlideLeft 0.8s 0.2s ease both;
+  }
+  .hero-card-float {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px; padding: 24px;
+    box-shadow: var(--shadow-xl);
+  }
+  .hero-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .hero-card-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--blue-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; color: white;
+  }
+  .hero-card-info h4 { font-size: 15px; font-weight: 700; color: white; }
+  .hero-card-info p { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .hero-card-status {
+    margin-left: auto; padding: 4px 12px; border-radius: 50px;
+    background: rgba(0,196,182,0.25); border: 1px solid rgba(0,196,182,0.5);
+    font-size: 11px; font-weight: 600; color: var(--teal-light);
+  }
+  .hero-case-item {
+    background: rgba(255,255,255,0.08); border-radius: 12px;
+    padding: 14px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.3s;
+  }
+  .hero-case-item:hover { background: rgba(255,255,255,0.14); }
+  .hero-case-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .hero-case-title { font-size: 13px; font-weight: 600; color: white; }
+  .case-badge {
+    padding: 3px 10px; border-radius: 50px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .case-badge.pending { background: rgba(255,200,0,0.2); color: #FFD600; border: 1px solid rgba(255,200,0,0.3); }
+  .case-badge.reviewed { background: rgba(0,196,182,0.2); color: var(--teal-light); border: 1px solid rgba(0,196,182,0.3); }
+  .case-badge.refer { background: rgba(230,48,39,0.2); color: #FF8A85; border: 1px solid rgba(230,48,39,0.3); }
+  .hero-case-sub { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .confidence-bar { margin-top: 8px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .confidence-fill { height: 100%; border-radius: 2px; background: var(--gradient-teal); transition: width 1.5s ease; }
+
+  /* ── SECTIONS COMMON ── */
+  .section { padding: 80px 5%; }
+  .section-alt { background: var(--grey-bg); }
+  .section-label {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+    padding: 5px 14px; background: var(--blue-soft); border-radius: 50px;
+  }
+  .section-label.red { color: var(--red); background: #FEF0EF; }
+  .section-label.teal { color: var(--teal); background: #E6F9F8; }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px); font-weight: 400;
+    color: var(--text-dark); line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--blue); }
+  .section-sub { font-size: 16px; color: var(--text-mid); line-height: 1.7; max-width: 580px; }
+  .section-head { margin-bottom: 52px; }
+
+  /* ── PROBLEM SECTION ── */
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .problem-card {
+    background: white; border-radius: var(--radius); padding: 32px;
+    border: 1px solid var(--grey-border); position: relative; overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: var(--shadow-sm);
+  }
+  .problem-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--gradient-card); opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .problem-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .problem-card:hover::before { opacity: 1; }
+  .problem-card:hover * { color: white !important; }
+  .problem-card:hover .problem-icon { background: rgba(255,255,255,0.2) !important; }
+  .problem-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--blue-soft); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 24px; transition: all 0.35s; position: relative; z-index: 1;
+  }
+  .problem-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; position: relative; z-index: 1; transition: color 0.35s; }
+  .problem-card p { font-size: 14px; line-height: 1.7; color: var(--text-mid); position: relative; z-index: 1; transition: color 0.35s; }
+  .problem-number {
+    position: absolute; top: 24px; right: 24px;
+    font-size: 64px; font-weight: 800; color: var(--grey-border);
+    line-height: 1; transition: color 0.35s; z-index: 1;
+    font-family: 'DM Serif Display', serif;
+  }
+  .problem-card:hover .problem-number { color: rgba(255,255,255,0.1); }
+
+  /* ── HOW IT WORKS ── */
+  .steps-container { position: relative; }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .steps-grid::before {
+    content: ''; position: absolute;
+    top: 44px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+  }
+  .step-item { text-align: center; padding: 0 16px; position: relative; }
+  .step-num {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: var(--gradient-card);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px; font-weight: 800; color: white;
+    position: relative; z-index: 2;
+    box-shadow: 0 8px 24px rgba(27,79,168,0.35);
+    transition: transform 0.3s;
+  }
+  .step-item:hover .step-num { transform: scale(1.1); }
+  .step-item:nth-child(2) .step-num { background: linear-gradient(135deg, #2E6FD8, var(--teal)); }
+  .step-item:nth-child(3) .step-num { background: var(--gradient-teal); }
+  .step-item:nth-child(4) .step-num { background: var(--gradient-accent); }
+  .step-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+  .step-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+  .step-outcome {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-soft); border-radius: 50px;
+    padding: 5px 12px; margin-top: 10px;
+    font-size: 12px; font-weight: 600; color: var(--blue);
+  }
+
+  /* ── DASHBOARD TAB ── */
+  .dashboard-tabs { display: flex; gap: 0; margin-bottom: 32px; background: var(--grey-bg); border-radius: 12px; padding: 6px; }
+  .dash-tab {
+    flex: 1; padding: 12px 20px; border: none; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    background: transparent; color: var(--text-mid);
+    transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+  }
+  .dash-tab.active { background: var(--blue); color: white; box-shadow: var(--shadow-sm); }
+
+  .dashboard-panel { display: none; }
+  .dashboard-panel.active { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+  .dash-card {
+    background: white; border-radius: var(--radius); border: 1px solid var(--grey-border);
+    box-shadow: var(--shadow-sm); overflow: hidden;
+  }
+  .dash-card-header {
+    padding: 20px 24px; border-bottom: 1px solid var(--grey-border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dash-card-title { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+  .dash-card-body { padding: 20px 24px; }
+
+  .case-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--grey-border);
+    transition: background 0.2s; cursor: pointer;
+  }
+  .case-row:last-child { border-bottom: none; }
+  .case-row:hover { background: var(--grey-bg); margin: 0 -24px; padding: 14px 24px; border-radius: 8px; }
+  .case-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .case-icon.card { background: #FEF0EF; }
+  .case-icon.brain { background: #EBF1FB; }
+  .case-icon.bone { background: #E6F9F8; }
+  .case-icon.gut { background: #FFF6E6; }
+  .case-info { flex: 1; }
+  .case-info h4 { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+  .case-info p { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+  .case-meta { text-align: right; }
+  .case-meta .time { font-size: 11px; color: var(--text-light); }
+
+  .upload-zone {
+    border: 2px dashed var(--grey-border); border-radius: 12px;
+    padding: 28px; text-align: center; cursor: pointer;
+    transition: all 0.25s; margin-bottom: 16px;
+  }
+  .upload-zone:hover { border-color: var(--blue); background: var(--blue-soft); }
+  .upload-icon { font-size: 32px; margin-bottom: 10px; }
+  .upload-zone p { font-size: 14px; color: var(--text-mid); font-weight: 500; }
+  .upload-zone span { font-size: 12px; color: var(--text-light); }
+
+  .quick-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qstat {
+    background: var(--grey-bg); border-radius: 12px; padding: 16px;
+    text-align: center; border: 1px solid var(--grey-border);
+  }
+  .qstat-num { font-size: 24px; font-weight: 800; color: var(--blue); line-height: 1; }
+  .qstat-label { font-size: 11px; color: var(--text-light); margin-top: 4px; font-weight: 500; }
+
+  /* ── CASE INTERFACE ── */
+  .case-interface { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-xl); border: 1px solid var(--grey-border); }
+  .case-left { background: var(--grey-bg); padding: 28px; border-right: 1px solid var(--grey-border); }
+  .case-right { background: white; padding: 28px; display: flex; flex-direction: column; }
+
+  .case-detail-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 50px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    background: var(--blue-soft); color: var(--blue); margin-bottom: 14px;
+  }
+  .case-detail-title { font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 18px; }
+
+  .detail-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .detail-label { font-size: 12px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; min-width: 90px; padding-top: 2px; }
+  .detail-value { font-size: 14px; color: var(--text-dark); font-weight: 500; line-height: 1.5; }
+
+  .report-file {
+    display: flex; align-items: center; gap: 10px;
+    background: white; border: 1px solid var(--grey-border);
+    border-radius: 10px; padding: 12px; margin-top: 16px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .report-file:hover { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+  .report-file-icon { font-size: 20px; }
+  .report-file-name { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+  .report-file-size { font-size: 11px; color: var(--text-light); }
+
+  .chat-messages { flex: 1; overflow-y: auto; max-height: 280px; margin-bottom: 16px; }
+  .chat-msg { margin-bottom: 16px; }
+  .chat-msg-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .chat-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: white; flex-shrink: 0;
+  }
+  .chat-avatar.specialist { background: var(--gradient-card); }
+  .chat-avatar.rural { background: var(--gradient-teal); }
+  .chat-avatar.system { background: var(--grey-border); color: var(--text-mid); }
+  .chat-name { font-size: 12px; font-weight: 700; color: var(--text-dark); }
+  .chat-time { font-size: 11px; color: var(--text-light); }
+  .chat-bubble {
+    background: var(--grey-bg); border-radius: 0 12px 12px 12px;
+    padding: 12px 14px; font-size: 13px; line-height: 1.6; color: var(--text-dark);
+    border: 1px solid var(--grey-border); max-width: 90%;
+  }
+  .chat-bubble.specialist-bubble { background: var(--blue-soft); border-color: #C8D9F5; }
+  .chat-bubble.system-bubble {
+    background: #E6F9F8; border-color: #B3EDE9; font-size: 12px;
+    border-radius: 12px; color: var(--teal); font-weight: 600; text-align: center;
+    max-width: 100%;
+  }
+
+  .confidence-section { background: var(--grey-bg); border-radius: 12px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--grey-border); }
+  .conf-label { font-size: 12px; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .conf-bar { height: 10px; background: var(--grey-border); border-radius: 5px; overflow: hidden; margin-bottom: 6px; }
+  .conf-fill { height: 100%; border-radius: 5px; background: var(--gradient-teal); width: 82%; }
+  .conf-meta { display: flex; justify-content: space-between; align-items: center; }
+  .conf-score { font-size: 20px; font-weight: 800; color: var(--teal); }
+  .conf-text { font-size: 12px; color: var(--text-mid); font-weight: 500; }
+
+  .refer-cta {
+    background: var(--gradient-accent); border-radius: 12px; padding: 16px;
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    transition: transform 0.2s; border: none; width: 100%; text-align: left;
+  }
+  .refer-cta:hover { transform: scale(1.01); }
+  .refer-icon { font-size: 24px; }
+  .refer-cta-text h4 { font-size: 14px; font-weight: 700; color: white; }
+  .refer-cta-text p { font-size: 12px; color: rgba(255,255,255,0.75); }
+  .refer-arrow { margin-left: auto; color: white; font-size: 20px; }
+
+  /* ── REFERRAL ENGINE ── */
+  .referral-flow {
+    background: var(--gradient-hero); border-radius: 24px; padding: 52px;
+    position: relative; overflow: hidden; color: white;
+  }
+  .referral-flow::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(0,196,182,0.2) 0%, transparent 60%);
+  }
+  .ref-grid { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; align-items: center; gap: 0; position: relative; z-index: 2; }
+  .ref-step { text-align: center; }
+  .ref-step-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin: 0 auto 16px; transition: all 0.3s;
+  }
+  .ref-step:hover .ref-step-icon { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+  .ref-step h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .ref-step p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .ref-arrow { text-align: center; font-size: 28px; color: rgba(255,255,255,0.4); }
+
+  /* ── METRICS ── */
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .metric-card {
+    background: white; border-radius: var(--radius); padding: 32px 24px;
+    border: 1px solid var(--grey-border); text-align: center;
+    transition: all 0.3s; box-shadow: var(--shadow-sm);
+    position: relative; overflow: hidden;
+  }
+  .metric-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 4px; background: var(--gradient-card); transform: scaleX(0); transition: transform 0.35s;
+  }
+  .metric-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .metric-card:hover::after { transform: scaleX(1); }
+  .metric-num { font-size: 42px; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 6px; font-family: 'DM Serif Display', serif; }
+  .metric-label { font-size: 14px; font-weight: 500; color: var(--text-mid); }
+
+  /* ── MAP SECTION ── */
+  .india-map-section { background: var(--blue-dark); padding: 80px 5%; color: white; }
+  .india-map-container {
+    position: relative; max-width: 640px; margin: 0 auto;
+    background: rgba(255,255,255,0.04); border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.1); padding: 40px;
+    overflow: hidden;
+  }
+  .map-svg { width: 100%; height: auto; display: block; }
+  .map-node {
+    position: absolute; cursor: pointer;
+    animation: nodePulse 3s infinite;
+  }
+  .map-node-inner {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--teal-light); box-shadow: 0 0 0 0 rgba(0,196,182,0.5);
+    animation: ripple 2s infinite;
+  }
+  .map-node.hub .map-node-inner { background: var(--red-light); box-shadow: 0 0 0 0 rgba(255,77,69,0.5); width: 20px; height: 20px; }
+  .map-tooltip {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: white; color: var(--text-dark); padding: 4px 10px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .map-node:hover .map-tooltip { opacity: 1; }
+  .map-legend { display: flex; gap: 24px; margin-top: 24px; }
+  .map-legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.7); }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .legend-dot.hub { background: var(--red-light); }
+  .legend-dot.spoke { background: var(--teal-light); }
+
+  /* ── FEATURES ── */
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature-card {
+    background: white; border-radius: var(--radius); padding: 28px 24px;
+    border: 1px solid var(--grey-border); box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--blue); }
+  .feature-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+  .feature-card h3 { font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+  .feature-card p { font-size: 14px; color: var(--text-mid); line-height: 1.65; }
+  .feature-tag {
+    display: inline-block; margin-top: 12px; padding: 4px 10px;
+    background: var(--blue-soft); color: var(--blue); border-radius: 50px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
+  }
+
+  /* ── LEADERBOARD ── */
+  .lb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .lb-card { background: white; border-radius: var(--radius); border: 1px solid var(--grey-border); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .lb-header { padding: 18px 24px; background: var(--gradient-card); color: white; }
+  .lb-header h3 { font-size: 16px; font-weight: 700; }
+  .lb-header p { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+  .lb-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px; border-bottom: 1px solid var(--grey-border);
+    transition: background 0.2s;
+  }
+  .lb-row:last-child { border-bottom: none; }
+  .lb-row:hover { background: var(--grey-bg); }
+  .lb-rank { width: 28px; height: 28px; border-radius: 50%; background: var(--grey-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: var(--text-mid); flex-shrink: 0; }
+  .lb-rank.gold { background: #FFF3C4; color: #B8860B; }
+  .lb-rank.silver { background: #F0F0F0; color: #808080; }
+  .lb-rank.bronze { background: #FFE5D0; color: #A0522D; }
+  .lb-info { flex: 1; }
+  .lb-info h4 { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+  .lb-info p { font-size: 12px; color: var(--text-light); margin-top: 1px; }
+  .lb-score { font-size: 18px; font-weight: 800; color: var(--blue); }
+
+  /* ── COMPLIANCE ── */
+  .compliance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .comp-card {
+    background: var(--grey-bg); border-radius: var(--radius);
+    padding: 24px; text-align: center;
+    border: 1px solid var(--grey-border);
+  }
+  .comp-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .comp-card h4 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .comp-card p { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--gradient-hero); padding: 80px 5%;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,196,182,0.2) 0%, transparent 70%);
+  }
+  .cta-final h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 5vw, 52px); color: white; margin-bottom: 16px; position: relative;
+  }
+  .cta-final p { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 36px; position: relative; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark); color: rgba(255,255,255,0.7);
+    padding: 40px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  }
+  .footer-brand h4 { font-size: 16px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .footer-brand p { font-size: 13px; }
+  .footer-copy { font-size: 13px; }
+
+  /* ── MODALS ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    z-index: 2000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: white; border-radius: 24px; padding: 40px; width: 480px; max-width: 90vw;
+    box-shadow: var(--shadow-xl); transform: translateY(20px); transition: transform 0.3s;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .modal-header h2 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--text-dark); }
+  .modal-close { background: var(--grey-bg); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .modal-close:hover { background: var(--grey-border); }
+
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-input {
+    width: 100%; padding: 12px 16px; border: 1.5px solid var(--grey-border);
+    border-radius: 10px; font-size: 14px; color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif; transition: border-color 0.2s;
+    background: var(--grey-bg);
+  }
+  .form-input:focus { outline: none; border-color: var(--blue); background: white; }
+  .form-select { appearance: none; }
+  .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .role-card {
+    border: 2px solid var(--grey-border); border-radius: 12px; padding: 18px;
+    cursor: pointer; transition: all 0.2s; text-align: center; background: var(--grey-bg);
+  }
+  .role-card.selected { border-color: var(--blue); background: var(--blue-soft); }
+  .role-card:hover { border-color: var(--blue-light); }
+  .role-card-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .role-card h4 { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .role-card p { font-size: 12px; color: var(--text-mid); }
+  .btn-primary {
+    width: 100%; padding: 14px; background: var(--gradient-card);
+    border: none; border-radius: 12px; color: white; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(27,79,168,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(27,79,168,0.4); }
+  .btn-danger {
+    width: 100%; padding: 14px; background: var(--gradient-accent);
+    border: none; border-radius: 12px; color: white; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(230,48,39,0.3);
+  }
+  .btn-danger:hover { transform: translateY(-1px); }
+
+  /* ── LEARNING HUB ── */
+  .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .learn-card {
+    background: white; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--grey-border); box-shadow: var(--shadow-sm);
+    transition: all 0.3s;
+  }
+  .learn-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .learn-card-top { padding: 20px; background: var(--gradient-card); }
+  .learn-specialty { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .learn-title { font-size: 15px; font-weight: 700; color: white; line-height: 1.4; }
+  .learn-card-body { padding: 16px 20px; }
+  .learn-outcome {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-mid); margin-bottom: 8px;
+  }
+  .learn-outcome-icon { font-size: 16px; }
+  .learn-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .learn-views { font-size: 12px; color: var(--text-light); }
+  .learn-read { font-size: 13px; font-weight: 600; color: var(--blue); cursor: pointer; }
+  .learn-read:hover { text-decoration: underline; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideLeft {
+    from { opacity: 0; transform: translate(24px, -50%); }
+    to { opacity: 1; transform: translate(0, -50%); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+  @keyframes ripple {
+    0% { box-shadow: 0 0 0 0 rgba(0,196,182,0.5); }
+    100% { box-shadow: 0 0 0 16px rgba(0,196,182,0); }
+  }
+  @keyframes nodePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  @keyframes countUp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .fade-in-section {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in-section.visible { opacity: 1; transform: translateY(0); }
+
+  /* Sticky enquire bar */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+    background: rgba(27,79,168,0.97); backdrop-filter: blur(10px);
+    padding: 14px 5%; display: flex; align-items: center; justify-content: space-between;
+    transform: translateY(100%); transition: transform 0.4s;
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-bar p { font-size: 15px; font-weight: 600; color: white; }
+  .sticky-bar span { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .sticky-bar-btns { display: flex; gap: 10px; }
+
+  /* Scroll progress */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: var(--gradient-accent); z-index: 9999;
+    transition: width 0.1s;
+  }
+
+  @media (max-width: 768px) {
+    .hero-visual { display: none; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid::before { display: none; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .compliance-grid { grid-template-columns: 1fr 1fr; }
+    .lb-grid { grid-template-columns: 1fr; }
+    .case-interface { grid-template-columns: 1fr; }
+    .ref-grid { grid-template-columns: 1fr; gap: 16px; }
+    .ref-arrow { transform: rotate(90deg); }
+    .dashboard-panel.active { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .learning-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M11 6h2v2h-2zm-4 4h2v2H7zm8 0h2v2h-2z" opacity=".5"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <div class="brand">Narayana Connect</div>
+      <div class="sub">Clinical Intelligence Network</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#referral">Referral Engine</a></li>
+    <li><a href="#learning">Learning Hub</a></li>
+    <li><a href="#network">Network</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline-nav" onclick="openModal('joinRural')">Join as Rural Doctor</button>
+    <button class="btn-red-nav" onclick="openModal('joinSpecialist')">Join as Specialist</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>India's Clinical Intelligence Network</span>
+    </div>
+    <h1>Bridging the <em>Clinical Decision Gap</em> Across India</h1>
+    <p class="hero-sub">A platform where rural and urban doctors collaborate to diagnose better, decide confidently, and refer appropriately — turning better decisions into better outcomes.</p>
+    <div class="hero-btns">
+      <button class="btn-white" onclick="openModal('joinRural')">🏥 Join as Rural Doctor</button>
+      <button class="btn-ghost" onclick="openModal('joinSpecialist')">🔬 Join as Specialist</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="4200">4200<span>+</span></div>
+        <div class="hero-stat-label">Doctors Onboarded</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="18600">18.6k</div>
+        <div class="hero-stat-label">Cases Discussed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-target="3100">3100<span>+</span></div>
+        <div class="hero-stat-label">Referrals Generated</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24</div>
+        <div class="hero-stat-label">Specialties Covered</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-float">
+      <div class="hero-card-header">
+        <div class="hero-card-avatar">Dr</div>
+        <div class="hero-card-info">
+          <h4>Dr. Rajeev Menon</h4>
+          <p>Cardiologist · AIIMS Delhi</p>
+        </div>
+        <div class="hero-card-status">● Online</div>
+      </div>
+      <div class="hero-case-item">
+        <div class="hero-case-top">
+          <span class="hero-case-title">62M · Chest Pain + Dyspnea</span>
+          <span class="case-badge refer">Refer</span>
+        </div>
+        <div class="hero-case-sub">Uploaded by Dr. Sharma · Raipur</div>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:88%"></div></div>
+      </div>
+      <div class="hero-case-item">
+        <div class="hero-case-top">
+          <span class="hero-case-title">44F · Abnormal Liver Enzymes</span>
+          <span class="case-badge reviewed">Reviewed</span>
+        </div>
+        <div class="hero-case-sub">Uploaded by Dr. Patel · Nagpur</div>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:72%"></div></div>
+      </div>
+      <div class="hero-case-item">
+        <div class="hero-case-top">
+          <span class="hero-case-title">55M · Lumbar Compression</span>
+          <span class="case-badge pending">Pending</span>
+        </div>
+        <div class="hero-case-sub">Uploaded by Dr. Nair · Thrissur</div>
+        <div class="confidence-bar"><div class="confidence-fill" style="width:40%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM SECTION -->
+<section class="section" id="problem">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label red">The Problem We Solve</span>
+      <h2 class="section-title">Three Gaps Costing <em>Lives & Revenue</em></h2>
+      <p class="section-sub">India's hub-and-spoke healthcare challenge isn't just about access — it's about decision quality at every node.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-number">01</div>
+        <div class="problem-icon">🔍</div>
+        <h3>Uncertain Diagnoses</h3>
+        <p>Rural doctors lack real-time specialist validation, leading to misdiagnoses, over-investigation, and delayed treatment that harms patients.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-number">02</div>
+        <div class="problem-icon">⏱️</div>
+        <h3>Delayed Surgical Decisions</h3>
+        <p>Without a trusted second opinion, patients and doctors hesitate to commit to high-stakes procedures, delaying critical interventions.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-number">03</div>
+        <div class="problem-icon">📉</div>
+        <h3>Lost Referrals</h3>
+        <p>High-value surgical cases leak to competitors because there's no structured, trust-based referral channel connecting rural doctors to Narayana specialists.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt" id="how-it-works">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label">Platform Flow</span>
+      <h2 class="section-title">From <em>Case Upload</em> to Confident Decision</h2>
+      <p class="section-sub">A streamlined 4-step process inspired by eSanjeevani's proven scale — enhanced with clinical intelligence.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-title">Doctor Registration</div>
+        <p class="step-desc">Login via mobile or email. Verified medical license. Role-based access in under 2 minutes.</p>
+        <div class="step-outcome">📱 Mobile-first</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-title">Case Upload</div>
+        <p class="step-desc">Add symptoms, upload reports. No patient identity required — platform is diagnosis-focused.</p>
+        <div class="step-outcome">🔒 Privacy-safe</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-title">Specialist Review</div>
+        <p class="step-desc">Structured opinion with surgery likelihood score. Real-time chat with the reviewing specialist.</p>
+        <div class="step-outcome">⚡ Avg. 4hr response</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-title">Decision Output</div>
+        <p class="step-desc">Three clear outcomes: Manage locally, Monitor & review, or Refer to Narayana — each with a confidence score.</p>
+        <div class="step-outcome">🎯 Confidence scored</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD SECTION -->
+<section class="section" id="dashboard">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label">Platform</span>
+      <h2 class="section-title">Role-Based <em>Clinical Dashboards</em></h2>
+      <p class="section-sub">Tailored workflows for rural doctors and urban specialists — built around how they actually think and work.</p>
+    </div>
+    <div class="dashboard-tabs">
+      <button class="dash-tab active" onclick="switchDash('rural')">🏥 Rural Doctor View</button>
+      <button class="dash-tab" onclick="switchDash('specialist')">🔬 Specialist View</button>
+    </div>
+
+    <!-- Rural Dashboard -->
+    <div class="dashboard-panel active" id="dash-rural">
+      <div>
+        <div class="dash-card" style="margin-bottom:20px">
+          <div class="dash-card-header">
+            <div class="dash-card-title">📁 My Cases</div>
+            <button onclick="openModal('newCase')" style="padding:8px 18px;background:var(--blue);color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">+ New Case</button>
+          </div>
+          <div class="dash-card-body">
+            <div class="case-row">
+              <div class="case-icon card">❤️</div>
+              <div class="case-info"><h4>62M · Chest Pain + Dyspnea · 3 day Hx</h4><p>Cardiology · Specialist: Dr. Rajeev Menon, AIIMS</p></div>
+              <div class="case-meta"><span class="case-badge refer">Refer</span><div class="time">2h ago</div></div>
+            </div>
+            <div class="case-row">
+              <div class="case-icon brain">🧠</div>
+              <div class="case-info"><h4>44F · Abnormal Liver Enzymes · 2 week Hx</h4><p>Gastroenterology · Specialist: Dr. Priya Iyer</p></div>
+              <div class="case-meta"><span class="case-badge reviewed">Reviewed</span><div class="time">1d ago</div></div>
+            </div>
+            <div class="case-row">
+              <div class="case-icon bone">🦴</div>
+              <div class="case-info"><h4>55M · L4-L5 Compression with Radiation</h4><p>Orthopaedics · Awaiting specialist</p></div>
+              <div class="case-meta"><span class="case-badge pending">Pending</span><div class="time">3h ago</div></div>
+            </div>
+            <div class="case-row">
+              <div class="case-icon gut">🫁</div>
+              <div class="case-info"><h4>38F · Recurrent Abdominal Pain + Fever</h4><p>General Surgery · Specialist: Dr. Anand Kumar</p></div>
+              <div class="case-meta"><span class="case-badge reviewed">Reviewed</span><div class="time">2d ago</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><div class="dash-card-title">💬 Recent Activity</div></div>
+          <div class="dash-card-body">
+            <p style="font-size:13px;color:var(--text-mid);line-height:1.7;">
+              🔔 Dr. Menon reviewed your cardiac case — <strong>Refer to Narayana recommended</strong><br>
+              📚 New anonymized case added: "Complex NSTEMI in 58M" — Learning Hub<br>
+              ⭐ You have 3 unread specialist opinions<br>
+              📊 Monthly report: 12 cases submitted, 9 reviewed
+            </p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="dash-card" style="margin-bottom:20px">
+          <div class="dash-card-header"><div class="dash-card-title">➕ Discuss a Case</div></div>
+          <div class="dash-card-body">
+            <div class="upload-zone" onclick="openModal('newCase')">
+              <div class="upload-icon">📋</div>
+              <p>Upload Patient Reports</p>
+              <span>ECG, X-ray, Blood reports, CT scans</span>
+            </div>
+            <select class="form-input form-select" style="margin-bottom:12px">
+              <option>Select Specialty Required</option>
+              <option>Cardiology & Cardiac Surgery</option>
+              <option>Neurology & Neurosurgery</option>
+              <option>Oncology</option>
+              <option>Gastroenterology</option>
+              <option>Orthopaedics</option>
+            </select>
+            <button class="btn-primary" onclick="openModal('newCase')">Submit Case for Review →</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><div class="dash-card-title">📊 My Stats</div></div>
+          <div class="dash-card-body">
+            <div class="quick-stats">
+              <div class="qstat"><div class="qstat-num">12</div><div class="qstat-label">Cases This Month</div></div>
+              <div class="qstat"><div class="qstat-num">9</div><div class="qstat-label">Reviewed</div></div>
+              <div class="qstat"><div class="qstat-num">4</div><div class="qstat-label">Referrals Sent</div></div>
+              <div class="qstat"><div class="qstat-num" style="color:var(--teal)">92%</div><div class="qstat-label">Resolution Rate</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specialist Dashboard -->
+    <div class="dashboard-panel" id="dash-specialist">
+      <div>
+        <div class="dash-card" style="margin-bottom:20px">
+          <div class="dash-card-header">
+            <div class="dash-card-title">📥 Incoming Cases</div>
+            <span class="case-badge pending" style="font-size:12px;padding:5px 12px">7 New</span>
+          </div>
+          <div class="dash-card-body">
+            <div class="case-row">
+              <div class="case-icon card">❤️</div>
+              <div class="case-info"><h4>62M · Chest Pain + Dyspnea</h4><p>From Dr. Priya Sharma · Raipur, Chhattisgarh</p></div>
+              <div class="case-meta"><span style="font-size:11px;color:var(--red);font-weight:700">🔴 Urgent</span><div class="time">35 min ago</div></div>
+            </div>
+            <div class="case-row">
+              <div class="case-icon brain">🧠</div>
+              <div class="case-info"><h4>71M · Recurrent TIA, MRI attached</h4><p>From Dr. Arun Nair · Thrissur, Kerala</p></div>
+              <div class="case-meta"><span style="font-size:11px;color:var(--blue);font-weight:700">🔵 Standard</span><div class="time">2h ago</div></div>
+            </div>
+            <div class="case-row">
+              <div class="case-icon card">❤️</div>
+              <div class="case-info"><h4>55F · EF 35%, Medical Mgmt query</h4><p>From Dr. Kavita Patel · Nagpur, Maharashtra</p></div>
+              <div class="case-meta"><span style="font-size:11px;color:var(--blue);font-weight:700">🔵 Standard</span><div class="time">3h ago</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><div class="dash-card-title">🗓️ Today's Schedule</div></div>
+          <div class="dash-card-body">
+            <p style="font-size:13px;color:var(--text-mid);line-height:1.9;">
+              📝 <strong>9:00 AM</strong> — Cardiology case review (3 pending)<br>
+              💬 <strong>11:30 AM</strong> — Video consult with Dr. Sharma (NSTEMI case)<br>
+              📊 <strong>2:00 PM</strong> — Weekly referral summary review<br>
+              🎓 <strong>4:00 PM</strong> — Case contribution to Learning Hub
+            </p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="dash-card" style="margin-bottom:20px">
+          <div class="dash-card-header"><div class="dash-card-title">📝 Give Opinion</div></div>
+          <div class="dash-card-body">
+            <div style="background:var(--grey-bg);border-radius:10px;padding:14px;margin-bottom:14px;border:1px solid var(--grey-border);">
+              <div style="font-size:12px;font-weight:700;color:var(--text-light);text-transform:uppercase;margin-bottom:6px;">Active Case</div>
+              <div style="font-size:15px;font-weight:700;color:var(--text-dark);">62M · Chest Pain + Dyspnea</div>
+              <div style="font-size:12px;color:var(--text-mid);margin-top:2px;">Dr. Priya Sharma · 35 mins ago</div>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="font-size:12px;font-weight:700;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Surgery Likelihood</div>
+              <div style="display:flex;gap:8px;">
+                <button onclick="setSurgery(this,'low')" class="surgery-btn" style="flex:1;padding:10px;border:1.5px solid var(--grey-border);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:white;font-family:inherit;transition:all 0.2s;">🟢 Low</button>
+                <button onclick="setSurgery(this,'medium')" class="surgery-btn" style="flex:1;padding:10px;border:1.5px solid var(--grey-border);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:white;font-family:inherit;transition:all 0.2s;">🟡 Medium</button>
+                <button onclick="setSurgery(this,'high')" class="surgery-btn" style="flex:1;padding:10px;border:1.5px solid var(--grey-border);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:var(--blue);color:white;border-color:var(--blue);font-family:inherit;transition:all 0.2s;">🔴 High</button>
+              </div>
+            </div>
+            <textarea class="form-input" rows="3" placeholder="Clinical reasoning and recommendation..." style="resize:none;margin-bottom:12px;"></textarea>
+            <button class="btn-danger">🏥 Recommend Narayana Referral →</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header"><div class="dash-card-title">🏆 My Impact</div></div>
+          <div class="dash-card-body">
+            <div class="quick-stats">
+              <div class="qstat"><div class="qstat-num">89</div><div class="qstat-label">Cases Reviewed</div></div>
+              <div class="qstat"><div class="qstat-num" style="color:var(--red)">34</div><div class="qstat-label">Referrals Created</div></div>
+              <div class="qstat"><div class="qstat-num" style="color:var(--teal)">96%</div><div class="qstat-label">Satisfaction</div></div>
+              <div class="qstat"><div class="qstat-num">4.2h</div><div class="qstat-label">Avg Response</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE DISCUSSION INTERFACE -->
+<section class="section section-alt" id="case-interface">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label teal">Live Interface</span>
+      <h2 class="section-title">Clinical <em>Decision Interface</em></h2>
+      <p class="section-sub">A split-screen collaboration space built around how clinicians think — case on the left, clinical dialogue on the right.</p>
+    </div>
+    <div class="case-interface">
+      <div class="case-left">
+        <div class="case-detail-tag">CARDIOLOGY · URGENT</div>
+        <div class="case-detail-title">62M · Chest Pain + Dyspnea — 3-Day History</div>
+        <div class="detail-row"><span class="detail-label">Symptoms</span><span class="detail-value">Severe chest tightness, progressive dyspnea, diaphoresis, radiation to left arm</span></div>
+        <div class="detail-row"><span class="detail-label">Vitals</span><span class="detail-value">BP 160/95, HR 102, SpO₂ 94% on room air, RR 22</span></div>
+        <div class="detail-row"><span class="detail-label">History</span><span class="detail-value">DM Type 2 (12 years), Hypertension, ex-smoker (30 pack-year)</span></div>
+        <div class="detail-row"><span class="detail-label">Initial Dx</span><span class="detail-value">? NSTEMI vs Unstable Angina. Troponin mildly elevated at 0.18.</span></div>
+        <div class="detail-row"><span class="detail-label">From</span><span class="detail-value">Dr. Priya Sharma · Primary Care · Raipur, Chhattisgarh</span></div>
+        <div class="report-file">
+          <div class="report-file-icon">📄</div>
+          <div><div class="report-file-name">ECG_Report_Patient_62M.pdf</div><div class="report-file-size">245 KB · Uploaded 35 min ago</div></div>
+          <span style="margin-left:auto;font-size:12px;color:var(--blue);font-weight:600">View →</span>
+        </div>
+        <div class="report-file">
+          <div class="report-file-icon">🩻</div>
+          <div><div class="report-file-name">Chest_Xray_AP.jpg</div><div class="report-file-size">1.2 MB · Clear lung fields</div></div>
+          <span style="margin-left:auto;font-size:12px;color:var(--blue);font-weight:600">View →</span>
+        </div>
+      </div>
+      <div class="case-right">
+        <div style="font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--grey-border);">💬 Specialist Discussion</div>
+        <div class="chat-messages">
+          <div class="chat-msg">
+            <div class="chat-msg-header">
+              <div class="chat-avatar rural">PS</div>
+              <span class="chat-name">Dr. Priya Sharma</span>
+              <span class="chat-time">10:22 AM</span>
+            </div>
+            <div class="chat-bubble">Patient presents with classic NSTEMI pattern. ECG shows ST depression in V4-V6. Given our limited cath lab access in Raipur, should we thrombolyze or refer immediately?</div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-msg-header">
+              <div class="chat-avatar specialist">RM</div>
+              <span class="chat-name">Dr. Rajeev Menon — Cardiologist, AIIMS Delhi</span>
+              <span class="chat-time">10:41 AM</span>
+            </div>
+            <div class="chat-bubble specialist-bubble">Based on ECG + troponin trend, this is high-risk NSTEMI. <strong>Do NOT thrombolyze</strong> — ST depression is a contraindication. Start dual antiplatelets + LMWH immediately. Patient needs urgent PCI within 24h. Narayana Raipur has a cath lab available today.</div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-bubble system-bubble">🔔 Dr. Menon flagged this case for Fast Track Referral to Narayana MMI, Raipur</div>
+          </div>
+        </div>
+        <div class="confidence-section">
+          <div class="conf-label">Decision Confidence Score</div>
+          <div class="conf-bar"><div class="conf-fill"></div></div>
+          <div class="conf-meta">
+            <div class="conf-score">82%</div>
+            <div class="conf-text">High confidence · Based on 2 specialist opinions + 340 similar cases</div>
+          </div>
+        </div>
+        <button class="refer-cta" onclick="openModal('referral')">
+          <div class="refer-icon">🏥</div>
+          <div class="refer-cta-text">
+            <h4>Refer Patient to Narayana Health</h4>
+            <p>MMI Narayana Hospital, Raipur · Cath Lab Available Today</p>
+          </div>
+          <div class="refer-arrow">→</div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERRAL ENGINE -->
+<section class="section" id="referral">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label red">Core Differentiator</span>
+      <h2 class="section-title">The <em>Referral Engine</em> — Where Decisions Become Revenue</h2>
+      <p class="section-sub">Referral is not forced. It emerges naturally from clinical reasoning — a structured funnel, not a sales pitch.</p>
+    </div>
+    <div class="referral-flow">
+      <div style="text-align:center;margin-bottom:40px;position:relative;z-index:2;">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:26px;font-style:italic;color:rgba(255,255,255,0.9);margin-bottom:8px;">"Second opinion is not just reassurance — it is a decision trigger."</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);">The referral funnel activates when clinical evidence points to surgical intervention</p>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-step">
+          <div class="ref-step-icon">📋</div>
+          <h4>Case Submitted</h4>
+          <p>Rural doctor uploads anonymized case with reports and symptoms</p>
+        </div>
+        <div class="ref-arrow">→</div>
+        <div class="ref-step">
+          <div class="ref-step-icon">🔬</div>
+          <h4>Specialist Reviews</h4>
+          <p>Structured opinion with Surgery Decision Meter: Low / Medium / High</p>
+        </div>
+        <div class="ref-arrow">→</div>
+        <div class="ref-step">
+          <div class="ref-step-icon">🏥</div>
+          <h4>Refer to Narayana</h4>
+          <p>One-click referral with hospital selection, doctor assignment & summary</p>
+        </div>
+      </div>
+      <div style="margin-top:40px;background:rgba(255,255,255,0.1);border-radius:16px;padding:24px;display:flex;gap:24px;flex-wrap:wrap;position:relative;z-index:2;border:1px solid rgba(255,255,255,0.15);">
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Referral Probability Score</div>
+          <div style="font-size:28px;font-weight:800;color:white;">73% <span style="font-size:14px;color:rgba(255,255,255,0.6)">likely to refer</span></div>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Surgery Decision Meter</div>
+          <div style="height:10px;background:rgba(255,255,255,0.15);border-radius:5px;overflow:hidden;margin-top:8px;"><div style="height:100%;width:78%;background:linear-gradient(90deg,#00C4B6,#E63027);border-radius:5px;"></div></div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:6px;">High likelihood · PCI recommended</div>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Assigned Hospital</div>
+          <div style="font-size:16px;font-weight:700;color:white;">MMI Narayana, Raipur</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);">Cath lab available · Dr. Anil Saxena</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS / SCALE -->
+<section class="section section-alt">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label">Scale & Impact</span>
+      <h2 class="section-title">Built for <em>National Scale</em></h2>
+      <p class="section-sub">Trusted by thousands of doctors across India's clinical network.</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-num">4,200<span style="font-size:22px">+</span></div><div class="metric-label">Doctors Onboarded</div></div>
+      <div class="metric-card"><div class="metric-num">18,600</div><div class="metric-label">Cases Discussed</div></div>
+      <div class="metric-card"><div class="metric-num">3,100<span style="font-size:22px">+</span></div><div class="metric-label">Referrals Generated</div></div>
+      <div class="metric-card"><div class="metric-num">24</div><div class="metric-label">Specialties Covered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDIA MAP -->
+<section class="india-map-section" id="network">
+  <div class="fade-in-section" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto;">
+    <div>
+      <span class="section-label" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">Network Visualization</span>
+      <h2 class="section-title" style="color:white;">Connecting <em style="color:var(--teal-light)">Rural Spokes</em> to Urban Hubs</h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:28px;">Every dot represents a doctor. Every line is a case discussed, a decision improved, a life impacted. The network grows stronger with every referral.</p>
+      <div class="map-legend">
+        <div class="map-legend-item"><div class="legend-dot hub"></div>Narayana Hub Hospitals</div>
+        <div class="map-legend-item"><div class="legend-dot spoke"></div>Rural Doctor Nodes</div>
+      </div>
+      <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:18px;">
+          <div style="font-size:26px;font-weight:800;color:var(--teal-light)">17</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px">Hub Hospitals Connected</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:18px;">
+          <div style="font-size:26px;font-weight:800;color:var(--red-light)">210+</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px">Districts Covered</div>
+        </div>
+      </div>
+    </div>
+    <div class="india-map-container">
+      <!-- Simplified SVG India map placeholder with animated nodes -->
+      <svg class="map-svg" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+        <!-- India outline - simplified -->
+        <path d="M120,20 L160,15 L190,30 L210,25 L230,50 L240,80 L250,100 L255,130 L250,160 L240,185 L230,200 L220,220 L210,240 L200,260 L190,280 L175,300 L165,320 L155,340 L145,350 L135,340 L125,310 L115,290 L105,270 L95,250 L85,225 L80,200 L75,175 L70,150 L65,120 L70,95 L75,70 L85,50 L100,35 Z" 
+              fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <!-- Connection lines -->
+        <line x1="150" y1="180" x2="90" y2="100" stroke="rgba(0,196,182,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="150" y1="180" x2="200" y2="90" stroke="rgba(0,196,182,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="150" y1="180" x2="180" y2="250" stroke="rgba(0,196,182,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="150" y1="180" x2="110" y2="240" stroke="rgba(0,196,182,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="150" y1="180" x2="85" y2="200" stroke="rgba(0,196,182,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="150" y1="180" x2="210" y2="170" stroke="rgba(230,48,39,0.4)" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <line x1="150" y1="180" x2="130" y2="290" stroke="rgba(230,48,39,0.4)" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <!-- Rural Nodes - green -->
+        <circle cx="90" cy="100" r="5" fill="#00C4B6" opacity="0.9"><animate attributeName="r" values="5;7;5" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="200" cy="90" r="5" fill="#00C4B6" opacity="0.9"><animate attributeName="r" values="5;7;5" dur="2.3s" repeatCount="indefinite"/></circle>
+        <circle cx="180" cy="250" r="5" fill="#00C4B6" opacity="0.9"><animate attributeName="r" values="5;7;5" dur="1.8s" repeatCount="indefinite"/></circle>
+        <circle cx="110" cy="240" r="5" fill="#00C4B6" opacity="0.9"><animate attributeName="r" values="5;7;5" dur="2.5s" repeatCount="indefinite"/></circle>
+        <circle cx="85" cy="200" r="5" fill="#00C4B6" opacity="0.9"><animate attributeName="r" values="5;7;5" dur="2.1s" repeatCount="indefinite"/></circle>
+        <circle cx="165" cy="130" r="4" fill="#00C4B6" opacity="0.7"><animate attributeName="r" values="4;6;4" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="155" r="4" fill="#00C4B6" opacity="0.7"><animate attributeName="r" values="4;6;4" dur="2.7s" repeatCount="indefinite"/></circle>
+        <!-- Hub Nodes - red -->
+        <circle cx="150" cy="180" r="10" fill="#E63027" opacity="0.9"><animate attributeName="r" values="10;13;10" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="210" cy="170" r="8" fill="#E63027" opacity="0.8"><animate attributeName="r" values="8;11;8" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="130" cy="290" r="8" fill="#E63027" opacity="0.8"><animate attributeName="r" values="8;11;8" dur="1.9s" repeatCount="indefinite"/></circle>
+        <!-- Labels -->
+        <text x="150" y="198" fill="rgba(255,255,255,0.6)" font-size="8" text-anchor="middle" font-family="DM Sans">Raipur</text>
+        <text x="215" y="188" fill="rgba(255,255,255,0.6)" font-size="8" text-anchor="middle" font-family="DM Sans">Kolkata</text>
+        <text x="130" y="308" fill="rgba(255,255,255,0.6)" font-size="8" text-anchor="middle" font-family="DM Sans">Bengaluru</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANCED FEATURES -->
+<section class="section" id="features">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label">Advanced Capabilities</span>
+      <h2 class="section-title">Beyond Telemedicine — <em>Clinical Intelligence</em></h2>
+      <p class="section-sub">Features engineered for decision quality, network trust, and structured referral flow.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3>Referral Probability Score</h3>
+        <p>An AI-inspired indicator that calculates the likelihood of surgical referral based on case severity, symptom patterns, and specialist consensus.</p>
+        <span class="feature-tag">⚡ Decision Support</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👥</span>
+        <h3>Multi-Specialist Consensus</h3>
+        <p>For complex or ambiguous cases, 2+ specialists can review simultaneously. Consensus view builds confidence and reduces diagnostic uncertainty.</p>
+        <span class="feature-tag">🔬 Collaborative</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚨</span>
+        <h3>Fast Track Escalation</h3>
+        <p>Emergency cases get immediate escalation to on-call specialists. Response guaranteed within 30 minutes for critical cases.</p>
+        <span class="feature-tag">⏱️ Emergency Ready</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🕸️</span>
+        <h3>Doctor Network Graph</h3>
+        <p>Visualize your referral and collaboration network. See which specialists you've connected with and track relationship strength over time.</p>
+        <span class="feature-tag">📊 Network Intelligence</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Outcome vs Recommendation</h3>
+        <p>Track whether specialist recommendations led to correct outcomes. Closes the feedback loop — building trust and improving future decisions.</p>
+        <span class="feature-tag">🔄 Feedback Loop</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <h3>Offline-Ready Mobile App</h3>
+        <p>Submit cases and receive opinions even in low-connectivity areas. Designed for rural India's infrastructure reality, not Silicon Valley assumptions.</p>
+        <span class="feature-tag">📶 Rural-First</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING HUB -->
+<section class="section section-alt" id="learning">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label teal">Learning Hub</span>
+      <h2 class="section-title">Learn from <em>Real Cases</em>, Not Textbooks</h2>
+      <p class="section-sub">Anonymized cases from the network — curated by specialists to build rural doctor confidence and reduce future referral uncertainty.</p>
+    </div>
+    <div class="learning-grid">
+      <div class="learn-card">
+        <div class="learn-card-top">
+          <div class="learn-specialty">Cardiology</div>
+          <div class="learn-title">NSTEMI in Diabetic Patient: When to Thrombolyze vs Refer</div>
+        </div>
+        <div class="learn-card-body">
+          <div class="learn-outcome"><span class="learn-outcome-icon">✅</span>Outcome: Fast-tracked to cath lab, PCI successful</div>
+          <div class="learn-outcome"><span class="learn-outcome-icon">💡</span>Key Learning: ST depression = no thrombolysis</div>
+          <div class="learn-footer">
+            <span class="learn-views">👁 1,240 views</span>
+            <span class="learn-read">Read Case →</span>
+          </div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-top" style="background:var(--gradient-teal)">
+          <div class="learn-specialty">Gastroenterology</div>
+          <div class="learn-title">Elevated LFTs in Asymptomatic Patient: NAFLD vs Early Cirrhosis</div>
+        </div>
+        <div class="learn-card-body">
+          <div class="learn-outcome"><span class="learn-outcome-icon">✅</span>Outcome: Managed locally with lifestyle change</div>
+          <div class="learn-outcome"><span class="learn-outcome-icon">💡</span>Key Learning: FIB-4 score before biopsy decision</div>
+          <div class="learn-footer">
+            <span class="learn-views">👁 890 views</span>
+            <span class="learn-read">Read Case →</span>
+          </div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-top" style="background:linear-gradient(135deg,#7B2D8B,#9C4BAD)">
+          <div class="learn-specialty">Neurology</div>
+          <div class="learn-title">TIA Workup: MRI vs CT and Anticoagulation Decision</div>
+        </div>
+        <div class="learn-card-body">
+          <div class="learn-outcome"><span class="learn-outcome-icon">✅</span>Outcome: Referred for carotid endarterectomy</div>
+          <div class="learn-outcome"><span class="learn-outcome-icon">💡</span>Key Learning: ABCD2 score guides urgency</div>
+          <div class="learn-footer">
+            <span class="learn-views">👁 2,100 views</span>
+            <span class="learn-read">Read Case →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="section">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label">Community</span>
+      <h2 class="section-title">Network <em>Leaderboard</em></h2>
+      <p class="section-sub">Recognizing the doctors driving clinical intelligence across India.</p>
+    </div>
+    <div class="lb-grid">
+      <div class="lb-card">
+        <div class="lb-header"><h3>🏅 Top Referring Doctors</h3><p>Doctors creating highest-quality referrals</p></div>
+        <div class="lb-row"><div class="lb-rank gold">1</div><div class="lb-info"><h4>Dr. Priya Sharma</h4><p>Primary Care · Raipur, CG</p></div><div class="lb-score">34</div></div>
+        <div class="lb-row"><div class="lb-rank silver">2</div><div class="lb-info"><h4>Dr. Arun Nair</h4><p>General Medicine · Thrissur, KL</p></div><div class="lb-score">28</div></div>
+        <div class="lb-row"><div class="lb-rank bronze">3</div><div class="lb-info"><h4>Dr. Kavita Patel</h4><p>Family Medicine · Nagpur, MH</p></div><div class="lb-score">22</div></div>
+        <div class="lb-row"><div class="lb-rank">4</div><div class="lb-info"><h4>Dr. Suresh Reddy</h4><p>General Practice · Warangal, TS</p></div><div class="lb-score">19</div></div>
+        <div class="lb-row"><div class="lb-rank">5</div><div class="lb-info"><h4>Dr. Meena Krishnan</h4><p>Primary Care · Salem, TN</p></div><div class="lb-score">17</div></div>
+      </div>
+      <div class="lb-card">
+        <div class="lb-header" style="background:var(--gradient-teal)"><h3>⭐ Most Active Specialists</h3><p>Specialists with fastest response time</p></div>
+        <div class="lb-row"><div class="lb-rank gold">1</div><div class="lb-info"><h4>Dr. Rajeev Menon</h4><p>Cardiology · AIIMS Delhi</p></div><div class="lb-score" style="color:var(--teal)">89</div></div>
+        <div class="lb-row"><div class="lb-rank silver">2</div><div class="lb-info"><h4>Dr. Priya Iyer</h4><p>Gastroenterology · NIMHANS</p></div><div class="lb-score" style="color:var(--teal)">74</div></div>
+        <div class="lb-row"><div class="lb-rank bronze">3</div><div class="lb-info"><h4>Dr. Vivek Anand</h4><p>Neurosurgery · Narayana Health</p></div><div class="lb-score" style="color:var(--teal)">61</div></div>
+        <div class="lb-row"><div class="lb-rank">4</div><div class="lb-info"><h4>Dr. Ananya Ghosh</h4><p>Oncology · Tata Memorial</p></div><div class="lb-score" style="color:var(--teal)">55</div></div>
+        <div class="lb-row"><div class="lb-rank">5</div><div class="lb-info"><h4>Dr. Rohan Das</h4><p>Orthopaedics · Narayana Health</p></div><div class="lb-score" style="color:var(--teal)">48</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="section section-alt">
+  <div class="fade-in-section">
+    <div class="section-head">
+      <span class="section-label">Trust & Compliance</span>
+      <h2 class="section-title">Built on a Foundation of <em>Clinical Trust</em></h2>
+    </div>
+    <div class="compliance-grid">
+      <div class="comp-card"><span class="comp-icon">🔒</span><h4>End-to-End Encryption</h4><p>All case data and communications are AES-256 encrypted in transit and at rest</p></div>
+      <div class="comp-card"><span class="comp-icon">🕵️</span><h4>Zero Patient Identity</h4><p>Platform is diagnosis-focused. No patient personal identifiers required or stored</p></div>
+      <div class="comp-card"><span class="comp-icon">✅</span><h4>MCI Compliant</h4><p>Fully compliant with Medical Council of India guidelines for telemedicine and referrals</p></div>
+      <div class="comp-card"><span class="comp-icon">🏛️</span><h4>DISHA Act Ready</h4><p>Digital Information Security in Healthcare Act compliant data storage and access controls</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final">
+  <h2>We are not building telemedicine.<br><em>We are building clinical intelligence.</em></h2>
+  <p>Join Narayana Connect today — where better decisions naturally convert into high-quality referrals.</p>
+  <div class="cta-btns">
+    <button class="btn-white" onclick="openModal('joinRural')">🏥 Join as Rural Doctor</button>
+    <button class="btn-ghost" onclick="openModal('joinSpecialist')">🔬 Join as Specialist</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h4>Narayana Connect</h4>
+    <p>A Narayana Hrudayalaya Initiative · Clinical Intelligence Network</p>
+  </div>
+  <div class="footer-copy">© 2025 Narayana Hrudayalaya Ltd · All Rights Reserved · <a href="#" style="color:rgba(255,255,255,0.5)">Terms</a> · <a href="#" style="color:rgba(255,255,255,0.5)">Privacy</a></div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div>
+    <p>Join Narayana Connect</p>
+    <span>4,200+ doctors already on the network</span>
+  </div>
+  <div class="sticky-bar-btns">
+    <button class="btn-outline-nav" style="color:white;border-color:rgba(255,255,255,0.5)" onclick="openModal('joinRural')">Rural Doctor</button>
+    <button class="btn-red-nav" onclick="openModal('joinSpecialist')">Specialist →</button>
+  </div>
+</div>
+
+<!-- MODALS -->
+<!-- Join Rural Modal -->
+<div class="modal-overlay" id="modal-joinRural">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Join as Rural Doctor</h2>
+      <button class="modal-close" onclick="closeModal('joinRural')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" type="text" placeholder="Dr. Your Name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Medical Registration Number</label>
+      <input class="form-input" type="text" placeholder="MCI/State Council Reg. No.">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input class="form-input" type="tel" placeholder="+91 | Mobile Number">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Location</label>
+      <input class="form-input" type="text" placeholder="District, State">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Primary Specialty</label>
+      <select class="form-input form-select">
+        <option>General Practice / Family Medicine</option>
+        <option>General Medicine</option>
+        <option>General Surgery</option>
+        <option>Paediatrics</option>
+        <option>Gynaecology & Obstetrics</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="showSuccess('joinRural')">Join Network →</button>
+  </div>
+</div>
+
+<!-- Join Specialist Modal -->
+<div class="modal-overlay" id="modal-joinSpecialist">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Join as Specialist</h2>
+      <button class="modal-close" onclick="closeModal('joinSpecialist')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" type="text" placeholder="Dr. Your Name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Specialty</label>
+      <select class="form-input form-select">
+        <option>Cardiology & Cardiac Surgery</option>
+        <option>Neurology & Neurosurgery</option>
+        <option>Oncology</option>
+        <option>Gastroenterology</option>
+        <option>Orthopaedics</option>
+        <option>Renal Sciences / Nephrology</option>
+        <option>Pulmonology</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Affiliated Hospital</label>
+      <input class="form-input" type="text" placeholder="Your current hospital">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Years of Experience</label>
+      <select class="form-input form-select">
+        <option>5–10 years</option>
+        <option>10–15 years</option>
+        <option>15–20 years</option>
+        <option>20+ years</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="showSuccess('joinSpecialist')">Apply to Network →</button>
+  </div>
+</div>
+
+<!-- New Case Modal -->
+<div class="modal-overlay" id="modal-newCase">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Submit New Case</h2>
+      <button class="modal-close" onclick="closeModal('newCase')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Patient Age & Gender</label>
+      <input class="form-input" type="text" placeholder="e.g. 62M or 44F">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Chief Complaint</label>
+      <input class="form-input" type="text" placeholder="e.g. Chest pain + Dyspnea · 3-day history">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Specialty Needed</label>
+      <select class="form-input form-select">
+        <option>Cardiology & Cardiac Surgery</option>
+        <option>Neurology & Neurosurgery</option>
+        <option>Gastroenterology</option>
+        <option>Orthopaedics</option>
+        <option>Oncology</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Clinical Notes</label>
+      <textarea class="form-input" rows="3" placeholder="Symptoms, vitals, history, initial impression..." style="resize:none;"></textarea>
+    </div>
+    <div class="upload-zone" style="margin-bottom:16px">
+      <div class="upload-icon">📎</div>
+      <p>Attach Reports</p>
+      <span>ECG, X-ray, CT, Blood reports (no patient ID)</span>
+    </div>
+    <button class="btn-primary" onclick="showSuccess('newCase')">Submit for Specialist Review →</button>
+  </div>
+</div>
+
+<!-- Referral Modal -->
+<div class="modal-overlay" id="modal-referral">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Generate Referral</h2>
+      <button class="modal-close" onclick="closeModal('referral')">✕</button>
+    </div>
+    <div style="background:var(--blue-soft);border-radius:12px;padding:16px;margin-bottom:20px;border:1px solid #C8D9F5;">
+      <div style="font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Case Summary</div>
+      <div style="font-size:15px;font-weight:700;color:var(--text-dark);">62M · High-Risk NSTEMI</div>
+      <div style="font-size:13px;color:var(--text-mid);margin-top:4px;">Specialist Recommendation: Urgent PCI · Surgery Likelihood: High (82%)</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Select Narayana Hospital</label>
+      <select class="form-input form-select">
+        <option>MMI Narayana Multispeciality Hospital, Raipur</option>
+        <option>Narayana Hrudayalaya, Bengaluru</option>
+        <option>Narayana Hospital, Kolkata</option>
+        <option>Narayana Health City, Bengaluru</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Assign Specialist</label>
+      <select class="form-input form-select">
+        <option>Dr. Anil Saxena — Interventional Cardiology</option>
+        <option>Dr. Rajeev Menon — Cardiology (Reviewing Specialist)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Priority</label>
+      <select class="form-input form-select">
+        <option>🔴 Emergency (within 6 hours)</option>
+        <option>🟡 Urgent (within 24 hours)</option>
+        <option>🟢 Elective (within 1 week)</option>
+      </select>
+    </div>
+    <button class="btn-danger" onclick="showSuccess('referral')">🏥 Generate & Send Referral →</button>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="modal-success">
+  <div class="modal" style="text-align:center;padding:48px 40px;">
+    <div style="font-size:64px;margin-bottom:16px;animation:fadeSlideUp 0.5s ease">✅</div>
+    <h2 style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--text-dark);margin-bottom:10px" id="successTitle">Done!</h2>
+    <p style="font-size:15px;color:var(--text-mid);line-height:1.6;margin-bottom:28px" id="successMsg">Action completed successfully.</p>
+    <button class="btn-primary" onclick="closeModal('success')">Continue →</button>
+  </div>
+</div>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    const bar = document.getElementById('progressBar');
+    const sticky = document.getElementById('stickyBar');
+    const scrolled = window.scrollY > 60;
+    nav.classList.toggle('scrolled', scrolled);
+    const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    bar.style.width = progress + '%';
+    sticky.classList.toggle('visible', window.scrollY > 600);
+  });
+
+  // Fade in sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+
+  // Dashboard switching
+  function switchDash(role) {
+    document.querySelectorAll('.dash-tab').forEach((t,i) => t.classList.toggle('active', (i===0&&role==='rural')||(i===1&&role==='specialist')));
+    document.getElementById('dash-rural').classList.toggle('active', role==='rural');
+    document.getElementById('dash-specialist').classList.toggle('active', role==='specialist');
+  }
+
+  // Surgery button
+  function setSurgery(btn, level) {
+    document.querySelectorAll('.surgery-btn').forEach(b => {
+      b.style.background = 'white'; b.style.color = 'var(--text-dark)'; b.style.borderColor = 'var(--grey-border)';
+    });
+    btn.style.background = 'var(--blue)'; btn.style.color = 'white'; btn.style.borderColor = 'var(--blue)';
+  }
+
+  // Modals
+  function openModal(id) {
+    document.getElementById('modal-'+id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-'+id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => { if(e.target===overlay) { overlay.classList.remove('open'); document.body.style.overflow=''; }});
+  });
+
+  const successMessages = {
+    joinRural: ['Registration Submitted!', 'Welcome to Narayana Connect. Your registration is under review. You\'ll receive a verification call within 24 hours.'],
+    joinSpecialist: ['Application Received!', 'Your specialist application is under review by our medical team. You\'ll be notified within 48 hours.'],
+    newCase: ['Case Submitted Successfully!', 'Your case has been sent to a specialist. Expected response time: 4–6 hours. You\'ll receive a notification when reviewed.'],
+    referral: ['Referral Generated!', 'The referral summary has been sent to MMI Narayana Hospital, Raipur. The patient care team has been notified.']
+  };
+
+  function showSuccess(fromModal) {
+    closeModal(fromModal);
+    const [title, msg] = successMessages[fromModal] || ['Done!', 'Completed successfully.'];
+    document.getElementById('successTitle').textContent = title;
+    document.getElementById('successMsg').textContent = msg;
+    setTimeout(() => openModal('success'), 300);
+  }
+
+  // Role card selection in modals
+  document.querySelectorAll('.role-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.parentElement.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    });
+  });
+</script>
+</body>
+</html>
